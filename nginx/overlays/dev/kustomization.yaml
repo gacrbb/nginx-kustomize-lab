@@ -15,3 +15,5 @@ replicas:
 images:
   - name: nginx
     newTag: "1.27"
+patches:
+  - path: service-nodeport-patch.yaml
