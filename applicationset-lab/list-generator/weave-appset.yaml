@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+
+metadata:
+  name: weave-list-generator
+  namespace: argocd
+
+spec:
+  generators:
+    - list:
+        elements:
+          - name: appset-weave-dev
+            namespace: appset-weave-dev
+
+          - name: appset-weave-qa
+            namespace: appset-weave-qa
+
+  template:
+    metadata:
+      name: '{{name}}'
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://github.com/gacrbb/nginx-kustomize-lab.git
+        targetRevision: main
+        path: applicationset-lab/test-app
+
+      destination:
+        server: https://192.168.1.10:6443
+        namespace: '{{namespace}}'
+
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
