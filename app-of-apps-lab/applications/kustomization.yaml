@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - nginx-dev.yaml
   - redis-dev.yaml
+  - nginx-prod.yaml
