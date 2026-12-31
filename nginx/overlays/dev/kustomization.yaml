@@ -10,7 +10,7 @@ namePrefix: dev-
 
 replicas:
   - name: nginx
-    count: 2
+    count: 1
 
 patches:
   - path: service-nodeport-patch.yaml
