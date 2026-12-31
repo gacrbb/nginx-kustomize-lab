@@ -5,3 +5,4 @@ resources:
   - nginx-dev.yaml
   - redis-dev.yaml
   - nginx-prod.yaml
+  - python-dev.yaml
