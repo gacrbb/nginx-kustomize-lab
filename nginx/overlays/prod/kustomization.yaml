@@ -8,10 +8,17 @@ resources:
 
 namePrefix: prod-
 
-replicas:
-  - name: nginx
-    count: 3
+  #replicas:
+  #- name: nginx
+  #  count: 3
 
-images:
-  - name: nginx
-    newTag: "1.27"
+  #images:
+  #- name: nginx
+  #  newTag: "1.27"
+patches:
+  - path: patch-prod.yaml
+    target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: nginx
