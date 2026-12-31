@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: python-dev
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: app-of-apps-lab
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/gacrbb/nginx-kustomize-lab.git
+    targetRevision: main
+    path: python-app/base
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: python-dev
+
+  syncPolicy:
+    automated:
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
