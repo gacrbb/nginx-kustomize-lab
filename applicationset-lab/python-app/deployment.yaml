@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-app
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: python-app
+
+  template:
+    metadata:
+      labels:
+        app: python-app
+
+    spec:
+      containers:
+        - name: python
+          image: python:3.12-alpine
+
+          command:
+            - python
+            - /app/app.py
+
+          ports:
+            - containerPort: 8080
+
+          volumeMounts:
+            - name: python-code
+              mountPath: /app
+              readOnly: true
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+
+      volumes:
+        - name: python-code
+          configMap:
+            name: python-app-code
