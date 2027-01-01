@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: appproject-nginx
+
+spec:
+  replicas: 10
+
+  selector:
+    matchLabels:
+      app: appproject-nginx
+
+  template:
+    metadata:
+      labels:
+        app: appproject-nginx
+
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+
+          ports:
+            - containerPort: 80
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10

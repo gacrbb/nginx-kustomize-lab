@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: project-nginx-demo
+  namespace: argocd
+
+spec:
+  project: weave-lab-project
+
+  source:
+    repoURL: https://github.com/gacrbb/nginx-kustomize-lab.git
+    targetRevision: main
+    path: appproject-lab/nginx-app
+
+  destination:
+    server: https://192.168.1.10:6443
+    namespace: appproject-lab
