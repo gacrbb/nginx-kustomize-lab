@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: nginx-app-binding
+
+subjects:
+  - kind: ServiceAccount
+    name: nginx-app-sa
+    namespace: appproject-lab
+
+roleRef:
+  kind: Role
+  name: nginx-app-reader
+  apiGroup: rbac.authorization.k8s.io

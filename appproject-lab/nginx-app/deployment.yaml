@@ -5,7 +5,7 @@ metadata:
 
 spec:
   replicas: 10
-
+  
   selector:
     matchLabels:
       app: appproject-nginx
@@ -16,6 +16,7 @@ spec:
         app: appproject-nginx
 
     spec:
+      serviceAccountName: nginx-app-sa
       containers:
         - name: nginx
           image: nginx:1.27
