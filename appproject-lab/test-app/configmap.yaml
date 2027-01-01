@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: appproject-demo
+
+data:
+  message: "Welcome to Argo CD AppProject Lab"
+  environment: "weave"

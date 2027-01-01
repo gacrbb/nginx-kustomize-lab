@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: weave-lab-project
+  namespace: argocd
+
+spec:
+  description: Restricted AppProject for Weave cluster
+
+  sourceRepos:
+    - https://github.com/gacrbb/nginx-kustomize-lab.git
+
+  destinations:
+    - server: https://192.168.1.10:6443
+      namespace: appproject-lab
+
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
